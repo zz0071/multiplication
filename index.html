@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乘法大冒險 - 九九乘法學習遊戲</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="game-container">
+        
+        <!-- 開始畫面 -->
+        <div id="startScreen" class="screen active">
+            <div class="hero-section">
+                <h1 class="game-title">
+                    <span class="emoji">✨</span>
+                    乘法大冒險
+                    <span class="emoji">✨</span>
+                </h1>
+                <p class="subtitle">和我一起學習九九乘法吧！</p>
+                <button class="btn btn-primary btn-large" onclick="game.showModeSelection()">
+                    開始遊戲 🚀
+                </button>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>有趣好玩</h3>
+                    <p>在遊戲中學習</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>收集徽章</h3>
+                    <p>完成挑戰得獎勵</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>追蹤進度</h3>
+                    <p>看見自己成長</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模式選擇畫面 -->
+        <div id="modeScreen" class="screen">
+            <div class="header">
+                <button class="btn-back" onclick="game.showStartScreen()">← 返回</button>
+                <h2>選擇遊戲模式</h2>
+            </div>
+            
+            <div class="mode-cards">
+                <div class="mode-card" onclick="game.showLevelSelection()">
+                    <div class="mode-icon">📚</div>
+                    <h3>學習模式</h3>
+                    <p>無壓力練習，慢慢學</p>
+                    <div class="mode-badge">推薦新手</div>
+                </div>
+                
+                <div class="mode-card" onclick="game.showProgress()">
+                    <div class="mode-icon">📊</div>
+                    <h3>我的進度</h3>
+                    <p>查看學習成果</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 關卡選擇畫面 -->
+        <div id="levelScreen" class="screen">
+            <div class="header">
+                <button class="btn-back" onclick="game.showModeSelection()">← 返回</button>
+                <h2>選擇乘法表</h2>
+                <div class="star-display">
+                    <span class="emoji">⭐</span>
+                    <span id="totalStars">0</span>
+                </div>
+            </div>
+            
+            <div class="level-grid" id="levelGrid">
+                <!-- 由 JavaScript 動態生成 -->
+            </div>
+        </div>
+
+        <!-- 遊戲進行畫面 -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <button class="btn-back" onclick="game.quitGame()">← 離開</button>
+                <div class="game-info">
+                    <div class="current-level" id="currentLevelDisplay"></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                    <div class="question-counter" id="questionCounter">1/10</div>
+                </div>
+                <div class="score-display">
+                    <span class="emoji">⭐</span>
+                    <span id="currentScore">0</span>
+                </div>
+            </div>
+
+            <div class="question-area">
+                <div class="question-card">
+                    <div class="question-text" id="questionText">3 × 7 = ?</div>
+                </div>
+
+                <div class="answer-grid" id="answerGrid">
+                    <!-- 由 JavaScript 動態生成 -->
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+            </div>
+        </div>
+
+        <!-- 結果畫面 -->
+        <div id="resultScreen" class="screen">
+            <div class="result-container">
+                <div class="result-medal" id="medalDisplay"></div>
+                
+                <h2 class="result-title" id="resultTitle">太棒了！</h2>
+                
+                <div class="result-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="correctCount">8</div>
+                        <div class="stat-label">答對題數</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="accuracyRate">80%</div>
+                        <div class="stat-label">正確率</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="starsEarned">+16</div>
+                        <div class="stat-label">獲得星星</div>
+                    </div>
+                </div>
+
+                <div class="new-badges" id="newBadges"></div>
+
+                <div class="result-actions">
+                    <button class="btn btn-secondary" onclick="game.showLevelSelection()">
+                        選擇其他關卡
+                    </button>
+                    <button class="btn btn-primary" onclick="game.retryLevel()">
+                        再玩一次 🔄
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 進度查看畫面 -->
+        <div id="progressScreen" class="screen">
+            <div class="header">
+                <button class="btn-back" onclick="game.showModeSelection()">← 返回</button>
+                <h2>我的學習進度</h2>
+            </div>
+
+            <div class="progress-container">
+                <div class="player-stats">
+                    <div class="stat-item">
+                        <span class="emoji">⭐</span>
+                        <div>
+                            <div class="stat-number" id="progressTotalStars">0</div>
+                            <div class="stat-text">總星星數</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="emoji">🏅</span>
+                        <div>
+                            <div class="stat-number" id="progressCompleted">0/81</div>
+                            <div class="stat-text">已完成</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="emoji">🎯</span>
+                        <div>
+                            <div class="stat-number" id="progressAccuracy">0%</div>
+                            <div class="stat-text">總正確率</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="badges-section">
+                    <h3>🎖️ 我的徽章</h3>
+                    <div class="badges-grid" id="badgesGrid">
+                        <!-- 由 JavaScript 動態生成 -->
+                    </div>
+                </div>
+
+                <div class="multiplication-table">
+                    <h3>📊 九九乘法表進度</h3>
+                    <div class="table-grid" id="tableGrid">
+                        <!-- 由 JavaScript 動態生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 粒子容器（用於動畫效果） -->
+    <div id="particles"></div>
+
+    <!-- JavaScript -->
+    <script src="js/storage.js"></script>
+    <script src="js/question.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
